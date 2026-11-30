@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOKA AI MEDIA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #292316;
+}
+.logo{font-size:24px;font-weight:bold;color:#e8bd62}
+.logo span{color:white}
+select,button,textarea{
+ font:inherit;border-radius:10px;
+}
+header select{
+ background:#191919;color:white;padding:10px;
+ border:1px solid #80632d;
+}
+main{max-width:850px;margin:65px auto;padding:20px}
+.hero{text-align:center}
+.hero h1{font-size:38px;color:#e8bd62}
+.hero p{color:#aaa;line-height:1.8}
+.panel{
+ margin-top:35px;padding:25px;
+ background:#151515;border:1px solid #49391f;
+ border-radius:18px;
+}
+label{display:block;margin:18px 0 10px;color:#e8bd62}
+textarea{
+ width:100%;height:145px;padding:16px;
+ background:#090909;color:white;
+ border:1px solid #514126;resize:vertical;
+}
+select.option{
+ width:100%;padding:14px;
+ background:#090909;color:white;
+ border:1px solid #514126;
+}
+button{
+ width:100%;padding:16px;margin-top:22px;
+ background:linear-gradient(90deg,#b88a39,#f3d38b);
+ color:#111;font-weight:bold;border:0;
+ cursor:pointer;font-size:17px;
+}
+#result{color:#e8bd62;text-align:center;margin-top:18px}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:25px;
+}
+.feature{
+ background:#151515;border:1px solid #292316;
+ padding:20px 8px;text-align:center;
+ border-radius:12px;color:#ddd;
+}
+.feature b{display:block;color:#e8bd62;margin-bottom:8px}
+footer{text-align:center;color:#777;padding:30px}
+@media(max-width:600px){
+ .hero h1{font-size:29px}
+ .features{grid-template-columns:1fr}
+ main{margin:30px auto}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MOKA <span>AI MEDIA</span></div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="ar">العربية</option>
+  <option value="fr">Français</option>
+  <option value="en">English</option>
+ </select>
+</header>
+
+<main>
+ <section class="hero">
+  <h1 id="title">اصنع محتواك بالذكاء الاصطناعي</h1>
+  <p id="subtitle">اكتب فكرتك ودع MOKA AI MEDIA يساعدك في تحويلها إلى محتوى إبداعي.</p>
+ </section>
+
+ <section class="panel">
+  <label id="promptLabel">ما هي فكرتك؟</label>
+  <textarea id="prompt" placeholder="اكتب وصف الفيديو أو الصورة هنا..."></textarea>
+
+  <label id="typeLabel">نوع المحتوى</label>
+  <select class="option" id="type">
+   <option value="video">🎬 فيديو</option>
+   <option value="image">🖼️ صورة</option>
+   <option value="script">✍️ سيناريو</option>
+  </select>
+
+  <label id="qualityLabel">جودة الإنتاج</label>
+  <select class="option" id="quality">
+   <option>احترافية</option>
+   <option>سينمائية</option>
+   <option>سريعة</option>
+  </select>
+
+  <button onclick="startProduction()" id="start">🚀 ابدأ الإنتاج</button>
+  <div id="result"></div>
+ </section>
+
+ <section class="features">
+  <div class="feature"><b>🎬 الفيديو</b>إنشاء الفيديوهات</div>
+  <div class="feature"><b>🖼️ الصور</b>تصميم الصور</div>
+  <div class="feature"><b>🤖 الذكاء الاصطناعي</b>مساعدك الإبداعي</div>
+ </section>
+</main>
+
+<footer>MOKA AI MEDIA © 2026</footer>
+
+<script>
+function startProduction(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const result=document.getElementById('result');
+ const lang=document.getElementById('language').value;
+ if(!prompt){
+  result.textContent=lang==='ar'?'اكتب فكرتك أولاً':
+  lang==='fr'?'Écrivez votre idée d’abord':
+  'Please enter your idea first';
+  return;
+ }
+ result.textContent=lang==='ar'?
+ 'تم استلام فكرتك! سيتم ربط محركات الإنتاج في المرحلة القادمة.':
+ lang==='fr'?
+ 'Votre idée a été reçue ! Les moteurs seront connectés prochainement.':
+ 'Your idea has been received! Production engines will be connected in the next phase.';
+}
+
+function changeLanguage(){
+ const lang=document.getElementById('language').value;
+ const data={
+ ar:['اصنع محتواك بالذكاء الاصطناعي','اكتب فكرتك ودع MOKA AI MEDIA يساعدك في تحويلها إلى محتوى إبداعي.','ما هي فكرتك؟','نوع المحتوى','جودة الإنتاج','🚀 ابدأ الإنتاج'],
+ fr:['Créez avec l’intelligence artificielle','Transformez vos idées en contenu créatif avec MOKA AI MEDIA.','Quelle est votre idée ?','Type de contenu','Qualité de production','🚀 Commencer'],
+ en:['Create with artificial intelligence','Turn your ideas into creative content with MOKA AI MEDIA.','What is your idea?','Content type','Production quality','🚀 Start production']
+ };
+ const d=data[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ ['title','subtitle','promptLabel','typeLabel','qualityLabel','start']
+ .forEach((id,i)=>document.getElementById(id).textContent=d[i]);
+}
+</script>
+</body>
+</html>
